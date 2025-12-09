@@ -5,5 +5,18 @@
     </h1>
     <p style="color:black;", align = "center">El Nombre del practicante es:  {{nombre_persona}} {{apellido_persona}}</p>
     <p style = "color: aqua" align = "center">La fecha actual es: {{fecha_actual.day}} - {{fecha_actual.month}} - {{fecha_actual.year}} </p>
+    <p><strong>Temas del curso:</strong></p>
+    <p>
+        <ul
+        {% if temas %} {#Verificamos si la lista tiene elementos#}
+            {% for Eltema in temas %} {#Iteramos la lista de temas#}
+                <li>{{Eltema}}</li> {#Iteramos la variable de la lista#}
+            {% endfor %}
+        {% else %}
+        <p> No hay temas disponibles
+        </p>
+        {% endif %}
+        </ul>
+    </p>
     </body>
     </html>
